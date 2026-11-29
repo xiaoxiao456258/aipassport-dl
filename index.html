@@ -55,7 +55,7 @@
 <body>
 <div class="wrap">
   <h1>A股看板 · App 与固件</h1>
-  <div class="sub">ESP32-C3 三榜看板 · App v0.6.0 + 固件 5.7.0<span class="tag">2026-11-25</span></div>
+  <div class="sub">ESP32-C3 三榜看板 · App v0.6.0 + 固件 5.8.0<span class="tag">2026-11-25</span></div>
 
   <div class="card">
     <div class="row">
@@ -84,17 +84,35 @@
     <div class="row">
       <div class="icon alt">FW</div>
       <div>
-        <div class="name">固件 5.7.0 <span class="tag">详见说明</span></div>
+        <div class="name">固件 5.8.0 <span class="tag">详见说明</span></div>
+        <div class="meta">RAM二轮优化：scratch合并+EditParse单点+[stack]埋点修复，省7.3KB(30.5%→28.2%)</div>
+      </div>
+    </div>
+    <a class="btn" data-file="v5.8.0_app.bin" href="./v5.8.0_app.bin" download>v5.8.0_app.bin（手机网页 OTA 就用这个）</a>
+    <div class="hash">sha256 270dcfc6a0fd11d37c3a391dd13ec776fc4e31ea5be33c798c66bc67205b06aa</div>
+    <div class="warn" style="margin-top:10px">首次必刷到 <code>0x510000</code>；分区表 / bootloader 只能线刷，OTA 永不修改；5.5.0 老表用户需先线刷字库迁址再 OTA。</div>
+    <a class="btn" data-file="v5.8.0_font.bin" href="./v5.8.0_font.bin" download>v5.8.0_font.bin（字库 · 首次必刷到 0x510000）</a>
+    <div class="hash">sha256 16c1304e96ceb02f08b069c424447ccc2866b09b51987ba4ba827e39b6acba97 · 643,500 字节</div>
+    <div class="hash">烧录命令：<code>esptool --port COM3 write-flash 0x510000 v5.8.0_font.bin</code></div>
+    <a class="btn ghost" data-file="v5.8.0_full.bin" href="./v5.8.0_full.bin" download>v5.8.0_full.bin（整片，含分区表，OTG/电脑刷）</a>
+    <div class="hash">sha256 1bca9c79d905b39e001b00d2558558ed3b03ef5a1ea311264f57aeee14a63d17</div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="icon alt">旧</div>
+      <div>
+        <div class="name">固件 5.7.0 <span class="tag">回退备用 · 见说明</span></div>
         <div class="meta">RAM优化版：省18.6KB静态RAM(36.1%→30.5%)+loop栈14KB+loopWorstMs埋点</div>
       </div>
     </div>
-    <a class="btn" data-file="v5.7.0_app.bin" href="./v5.7.0_app.bin" download>v5.7.0_app.bin（手机网页 OTA 就用这个）</a>
+    <a class="btn ghost" data-file="v5.7.0_app.bin" href="./v5.7.0_app.bin" download>v5.7.0_app.bin（回退 · 手机网页 OTA 可用）</a>
     <div class="hash">sha256 5747062a3ccb0c2dd824b1c6a48df7e82b466a183ef26e669eba06657233ee65</div>
     <div class="warn" style="margin-top:10px">首次必刷到 <code>0x510000</code>；分区表 / bootloader 只能线刷，OTA 永不修改；5.5.0 老表用户需先线刷字库迁址再 OTA。</div>
     <a class="btn" data-file="v5.7.0_font.bin" href="./v5.7.0_font.bin" download>v5.7.0_font.bin（字库 · 首次必刷到 0x510000）</a>
     <div class="hash">sha256 16c1304e96ceb02f08b069c424447ccc2866b09b51987ba4ba827e39b6acba97 · 643,500 字节</div>
     <div class="hash">烧录命令：<code>esptool --port COM3 write-flash 0x510000 v5.7.0_font.bin</code></div>
-    <a class="btn ghost" data-file="v5.7.0_full.bin" href="./v5.7.0_full.bin" download>v5.7.0_full.bin（整片，含分区表，OTG/电脑刷）</a>
+    <a class="btn ghost" data-file="v5.7.0_full.bin" href="./v5.7.0_full.bin" download>v5.7.0_full.bin（回退 · 整片）</a>
     <div class="hash">sha256 f5211f9c3a2da8f5ad627b643334849f7c106942200f1b234add159dd0471599</div>
   </div>
 
@@ -226,13 +244,13 @@
         <div class="meta">上面是 GitHub Pages，国内实测约 38 KB/s，1.57 MB 经常下半截 —— 半截镜像能写入、但校验过不了，就是这个报错。下面走 jsDelivr 实测约 250 KB/s，与上面的文件<strong>逐字节相同</strong>。下完对一下大小，不对就别刷。</div>
       </div>
     </div>
-    <a class="btn" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@49ba4805/v5.7.0_app.bin" download>v5.7.0_app.bin（加速 · 手机 OTA 用）</a>
-    <div class="hash">下完核对：1,040,752 字节 · sha256 5747062a3ccb0c2dd824b1c6a48df7e82b466a183ef26e669eba06657233ee65</div>
+    <a class="btn" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@PENDING/v5.8.0_app.bin" download>v5.8.0_app.bin（加速 · 手机 OTA 用）</a>
+    <div class="hash">下完核对：1,040,864 字节 · sha256 270dcfc6a0fd11d37c3a391dd13ec776fc4e31ea5be33c798c66bc67205b06aa</div>
     <div class="hash">首次必刷到 <code>0x510000</code>；分区表 / bootloader 只能线刷，OTA 永不修改；5.5.0 老表用户需先线刷字库迁址再 OTA。</div>
-    <a class="btn" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@49ba4805/v5.7.0_font.bin" download>v5.7.0_font.bin（加速 · 字库 · 首次必刷到 0x510000）</a>
+    <a class="btn" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@PENDING/v5.8.0_font.bin" download>v5.8.0_font.bin（加速 · 字库 · 首次必刷到 0x510000）</a>
     <div class="hash">下完核对：643,500 字节 · sha256 16c1304e96ceb02f08b069c424447ccc2866b09b51987ba4ba827e39b6acba97</div>
-    <a class="btn ghost" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@49ba4805/v5.7.0_full.bin" download>v5.7.0_full.bin（加速 · 整片）</a>
-    <div class="hash">下完核对：1,106,288 字节 · sha256 f5211f9c3a2da8f5ad627b643334849f7c106942200f1b234add159dd0471599</div>
+    <a class="btn ghost" href="https://cdn.jsdelivr.net/gh/xiaoxiao456258/aipassport-dl@PENDING/v5.8.0_full.bin" download>v5.8.0_full.bin（加速 · 整片）</a>
+    <div class="hash">下完核对：1,106,400 字节 · sha256 1bca9c79d905b39e001b00d2558558ed3b03ef5a1ea311264f57aeee14a63d17</div>
   </div>
 
   <div class="card">
@@ -338,24 +356,24 @@
   <div class="card">
     <h2>最简单的刷法：不用电脑、不用数据线</h2>
     <ol>
-      <li>先在上面下 <code>v5.7.0_app.bin</code>，存手机里。</li>
+      <li>先在上面下 <code>v5.8.0_app.bin</code>，存手机里。</li>
       <li>手机 WiFi 连设备热点 <code>AIPASS-STOCK</code>，密码 <code>xiaoxiao123</code>。</li>
       <li>浏览器打开 <code>http://192.168.4.1/ota</code>。</li>
-      <li>点「选择文件」→ 选 <code>v5.7.0_app.bin</code> → <b>上传并升级</b>。</li>
+      <li>点「选择文件」→ 选 <code>v5.8.0_app.bin</code> → <b>上传并升级</b>。</li>
       <li>等 1~2 分钟，<b>中途千万别断电</b>。成功后会提示升级成功，设备自动重启。</li>
     </ol>
     <div class="warn" style="margin-top:12px">
-      选文件只能选 <code>v5.7.0_app.bin</code>，<b>不要选 full.bin</b> —— 整片包会把 bootloader 和分区表一起覆盖，网页 OTA 通道只该送 app 镜像。
+      选文件只能选 <code>v5.8.0_app.bin</code>，<b>不要选 full.bin</b> —— 整片包会把 bootloader 和分区表一起覆盖，网页 OTA 通道只该送 app 镜像。
     </div>
   </div>
 
   <div class="card">
     <h2>OTG 线刷整片（设备变砖 / 想恢复新分区表时）</h2>
     <ol>
-      <li>下 <code>v5.7.0_full.bin</code>（1.64 MB）。</li>
+      <li>下 <code>v5.8.0_full.bin</code>（1.64 MB）。</li>
       <li>装烧录 App：<b>ESP32_Flasher</b>（com.esp_flash.esp_flash_app）或 <b>ESPFlash</b>（io.serialflow.espflash）。</li>
       <li>用 <b>C to C 数据线</b>连板子（纯充电线枚举不出来，最常见的坑）。</li>
-      <li>芯片选 <b>ESP32-C3</b>，先 Erase 整片擦除，再写 <b>偏移 0x0 = v5.7.0_full.bin</b>，波特率 460800（不稳降 115200）。</li>
+      <li>芯片选 <b>ESP32-C3</b>，先 Erase 整片擦除，再写 <b>偏移 0x0 = v5.8.0_full.bin</b>，波特率 460800（不稳降 115200）。</li>
       <li>连不上：接上的瞬间<b>按住板上键再上电</b>（GPIO9/BOOT 下载模式）。</li>
     </ol>
   </div>
@@ -365,10 +383,10 @@
     <ol>
       <li><code>pip install esptool</code></li>
       <li><code>esptool --chip esp32c3 -p COM3 -b 460800 erase_flash</code></li>
-      <li><code>esptool --chip esp32c3 -p COM3 -b 460800 write_flash 0x0 v5.7.0_full.bin</code></li>
+      <li><code>esptool --chip esp32c3 -p COM3 -b 460800 write_flash 0x0 v5.8.0_full.bin</code></li>
     </ol>
     <div class="warn" style="margin-top:12px">
-      只想升 app、不动分区表：<code>write_flash 0x10000 v5.7.0_app.bin</code>。<b>偏移必须是 0x10000</b>，用 0x20000 会 <code>rst:0x3</code> 起不来；必须 DIO / 80M。
+      只想升 app、不动分区表：<code>write_flash 0x10000 v5.8.0_app.bin</code>。<b>偏移必须是 0x10000</b>，用 0x20000 会 <code>rst:0x3</code> 起不来；必须 DIO / 80M。
     </div>
   </div>
 
